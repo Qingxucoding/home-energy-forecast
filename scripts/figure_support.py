@@ -6,13 +6,13 @@ from matplotlib import font_manager
 
 
 def output_directory():
-    directory = Path(os.environ.get("TOPIC7_FIGURE_DIR", "build/figures"))
+    directory = Path(os.environ.get("HOME_ENERGY_FIGURE_DIR", "build/figures"))
     directory.mkdir(parents=True, exist_ok=True)
     return directory
 
 
 def chinese_font():
-    path = os.environ.get("TOPIC7_CJK_FONT")
+    path = os.environ.get("HOME_ENERGY_CJK_FONT")
     if path:
         font_manager.fontManager.addfont(path)
         return font_manager.FontProperties(fname=path).get_name()
@@ -22,4 +22,4 @@ def chinese_font():
             return name
         except ValueError:
             continue
-    raise RuntimeError("Install a CJK font or set TOPIC7_CJK_FONT to its file.")
+    raise RuntimeError("Install a CJK font or set HOME_ENERGY_CJK_FONT to its file.")

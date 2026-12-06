@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import pytest
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/"src"))
-from topic7_energy.preprocessing import aggregate_primary_minutes,bounded_causal_ffill,classify_windows,extract_inputs,extract_supervised,target_span_within_split,validate_hour_grid
+from home_energy.preprocessing import aggregate_primary_minutes,bounded_causal_ffill,classify_windows,extract_inputs,extract_supervised,target_span_within_split,validate_hour_grid
 def frame(periods=60,start="2000-01-01"):
     t=pd.date_range(start,periods=periods,freq="min")
     return pd.DataFrame({"Date":t.strftime("%d/%m/%Y"),"Time":t.strftime("%H:%M:%S"),"Global_active_power":["1"]*periods})

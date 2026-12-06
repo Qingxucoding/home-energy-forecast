@@ -12,7 +12,7 @@ import torch
 
 CAMPAIGN = Path(__file__).resolve().parents[1]
 ROOT = CAMPAIGN.parents[1]
-DEVELOPMENT = ROOT / "campaigns/20261204_topic7_lstm_output_head_dev_80"
+DEVELOPMENT = ROOT / "campaigns/h36-lstm-development"
 sys.path.insert(0, str(DEVELOPMENT / "code"))
 from common import ARMS, digest, event, now, read, verify, write
 from train import fit, initialize, issue, synthetic, tensors, LoadLSTM

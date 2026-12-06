@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 import torch
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'src'))
-from topic7_energy.action6_neural import SmallLSTM,state_digest
+from home_energy.action6_neural import SmallLSTM,state_digest
 
 def test_shape_and_same_seed_initialization():
     torch.manual_seed(17);a=SmallLSTM(32);torch.manual_seed(17);b=SmallLSTM(32)

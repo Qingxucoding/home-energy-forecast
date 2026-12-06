@@ -8,7 +8,7 @@ import numpy as np
 from joblib import load
 
 ROOT=Path(__file__).resolve().parents[2]
-CAMPAIGN=ROOT/'campaigns/20261202_topic7_fixed20_confirmation_75'
+CAMPAIGN=ROOT/'campaigns/h33-fixed20-confirmation'
 sys.path.insert(0,str(CAMPAIGN/'code'))
 from run_stage import checked_protocol, digest, read, scope, software, write
 

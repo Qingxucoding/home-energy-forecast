@@ -18,7 +18,7 @@ def sha(path):
     return h.hexdigest()
 def emit(event,**kw):print(json.dumps({"event":event,**kw},ensure_ascii=True),flush=True)
 def request(url):
-    return urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"topic7-data-acceptance/0.1","Accept-Encoding":"identity"}),timeout=45)
+    return urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"home-energy-data-acceptance/0.1","Accept-Encoding":"identity"}),timeout=45)
 def receipt(r,body):
     return {"requested_at_utc":now(),"final_url":r.url,"http_status":r.status,"content_type":r.headers.get("Content-Type"),"content_length_header":r.headers.get("Content-Length"),"etag":r.headers.get("ETag"),"last_modified":r.headers.get("Last-Modified"),"response_bytes":len(body),"response_sha256":hashlib.sha256(body).hexdigest()}
 summary={"status":"running","intake_id":C["intake_id"],"started_at_utc":now(),"raw_dir":str(RAW.relative_to(ROOT)),"manifest_dir":str(MAN.relative_to(ROOT)),"scope":C["scope"],"raw_intake_accepted":False,"real_data_training_or_evaluation_started":False,"protocol_frozen":False}

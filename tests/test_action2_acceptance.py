@@ -6,8 +6,8 @@ import pytest
 ROOT=Path(__file__).resolve().parents[1]
 def load(name,path):
     spec=importlib.util.spec_from_file_location(name,ROOT/path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
-smoke=load("topic7_action2_smoke","scripts/action2_runtime_smoke.py")
-score=load("topic7_action2_score","scripts/score_smoke_predictions.py")
+smoke=load("home_energy_action2_smoke","scripts/action2_runtime_smoke.py")
+score=load("home_energy_action2_score","scripts/score_smoke_predictions.py")
 def fixture_csv(path,rows):
     with path.open("w",newline="",encoding="utf-8") as f:
         w=csv.DictWriter(f,fieldnames=["origin_index","horizon","y_true","y_pred","valid_mask","data_kind","unit"]);w.writeheader()

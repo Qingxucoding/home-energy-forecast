@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "protocol_id": "topic7_action4_strict_observed_v1",
+  "protocol_id": "home_energy_action4_strict_observed_v1",
   "version": "1.0",
   "declared_before_coverage_diagnostics": true,
   "source_snapshot_id": "uci235_20261114",

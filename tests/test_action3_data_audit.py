@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import pytest
 ROOT=Path(__file__).resolve().parents[1]
-spec=importlib.util.spec_from_file_location("topic7_uci_audit",ROOT/"scripts/audit_uci235_20261114.py")
+spec=importlib.util.spec_from_file_location("home_energy_uci_audit",ROOT/"scripts/audit_uci235_20261114.py")
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 def test_dayfirst_and_unpadded_timestamp():
     frame=pd.DataFrame({"Date":["16/12/2006","1/1/2007"],"Time":["17:24:00","0:01:00"]})

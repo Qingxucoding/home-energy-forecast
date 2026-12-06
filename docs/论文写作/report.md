@@ -226,9 +226,9 @@ H33 相对 H23 的小时 MAE 在三批分别改善 0.296%（0.080%–0.520%）�
 
 ## 附录 D. 实验配置与复现
 
-**基线配置。** 218 个候选包括两个季节规则和 216 个岭回归配置。岭回归比较三种输入／训练窗口变体、是否加入年周期特征、两种目标变换、九个正则化系数以及是否在预测后截断负值。模型按验证 MAE 选择；同分按预设枚举顺序处理。[基线实现](../../campaigns/20261202_topic7_historical_guard_confirmation_proposal_73/code/confirm.py)
+**基线配置。** 218 个候选包括两个季节规则和 216 个岭回归配置。岭回归比较三种输入／训练窗口变体、是否加入年周期特征、两种目标变换、九个正则化系数以及是否在预测后截断负值。模型按验证 MAE 选择；同分按预设枚举顺序处理。[基线实现](../../campaigns/h31-forecast-pipeline/code/confirm.py)
 
-**树模型配置。** 条件分配使用 64 棵树，叶节点最少 5 个样本。日总量回归使用绝对误差目标的直方图梯度提升，60 轮、学习率 0.07、至多 7 个叶节点。其输入包括最近七个 24 小时块的电量及相应的统计量、发报时钟和星期特征。原批方案与数据边界见 [H33 登记协议](../../configs/h33-protocol-summary.json)，实现见 [训练与预测](../../campaigns/20261202_topic7_historical_guard_confirmation_proposal_73/code/confirm_release.py)。
+**树模型配置。** 条件分配使用 64 棵树，叶节点最少 5 个样本。日总量回归使用绝对误差目标的直方图梯度提升，60 轮、学习率 0.07、至多 7 个叶节点。其输入包括最近七个 24 小时块的电量及相应的统计量、发报时钟和星期特征。原批方案与数据边界见 [H33 登记协议](../../configs/h33-protocol-summary.json)，实现见 [训练与预测](../../campaigns/h31-forecast-pipeline/code/confirm_release.py)。
 
 **神经网络配置。** 两臂用 48 维单层 LSTM、AdamW、批量大小 512、学习率 0.002、权重衰减 0.0001、梯度范数上限 1.0，最多训练 24 轮。输入用许可训练区间的观测均值和标准差标准化，目标用同区间均值缩放；评分前将预测换回 kWh。直接头有 16,056 个可训练参数，分解式头有 16,133 个。使用 PyTorch 2.3.0、CUDA 12.1，在 NVIDIA H100 上开启确定性算法并关闭 TF32。[开发协议](../../configs/h36-development-protocol-summary.json) · [独立协议](../../configs/h36-independent-protocol-summary.json) · [训练配置摘要](../../configs/h36-development-protocol-summary.json)。
 

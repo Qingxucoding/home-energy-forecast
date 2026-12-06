@@ -6,7 +6,7 @@ sys.path.insert(0,str(ROOT/"src"))
 for k,v in {"OMP_NUM_THREADS":"2","OPENBLAS_NUM_THREADS":"2","MKL_NUM_THREADS":"2"}.items():os.environ[k]=v
 import numpy as np
 import pandas as pd
-from topic7_energy.preprocessing import aggregate_primary_minutes,bounded_causal_ffill,classify_windows,extract_supervised
+from home_energy.preprocessing import aggregate_primary_minutes,bounded_causal_ffill,classify_windows,extract_supervised
 try:import resource
 except ImportError:resource=None
 def sha(path):
@@ -75,7 +75,7 @@ def main():
             origin=pd.Timestamp(selected_d.iloc[i]["origin_source_clock"]);x,y=extract_supervised(h.index,energy,obs,energy,origin,c["lookback_hours"],c["horizon_hours"])
             checks.append({"origin_source_clock":origin.isoformat(),"x_shape":list(x.shape),"y_shape":list(y.shape),"finite":bool(np.isfinite(x).all() and np.isfinite(y).all()),"one_measurement_channel":x.shape[1]==1,"no_training_performed":True})
         write(report/"window_shape_checks.json",checks)
-        code_paths=["src/topic7_energy/__init__.py","src/topic7_energy/preprocessing.py","scripts/build_action4_preprocessing_20261114.py","tests/test_action4_preprocessing.py","configs/action4_preprocessing_v1.json"]
+        code_paths=["src/home_energy/__init__.py","src/home_energy/preprocessing.py","scripts/build_action4_preprocessing_20261114.py","tests/test_action4_preprocessing.py","configs/action4_preprocessing_v1.json"]
         version={"files":[{"path":p,"sha256":sha(ROOT/p)} for p in code_paths],"git_commit":None}
         write(report/"code_manifest.json",version)
         result={"status":"built_pending_independent_verification","protocol_id":c["protocol_id"],"primary_input_policy":c["primary_input_policy"],"source_manifest":c["source_manifest"],"source_manifest_sha256":sha(source),"originals_preserved":True,"rows_hourly":len(h),"observed_hours":int(obs.sum()),"invalid_hours_preserved":int((~obs).sum()),"daily_primary_candidates":len(primary_daily),"daily_primary_input_eligible":int(primary_daily["input_eligible"].sum()),"daily_primary_target_observable":int(primary_daily["target_observable"].sum()),"daily_primary_supervised_eligible":len(selected_d),"hourly_primary_supervised_candidates":len(selected_h),"training_stride_or_dates_selected":False,"coverage_diagnostics":summaries,"time_convention":c["hour_bin"],"preprocessing_protocol_frozen":True,"research_protocol_frozen":False,"scaler_fitted":False,"model_training_inference_or_predictive_scoring":False,"main_input_imputation_performed":False,"diagnostic_imputation_only":True,"max_rss_kib_linux":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss if resource else None,"wall_seconds":round(time.perf_counter()-started,6),"completed_at_utc":datetime.datetime.now(datetime.timezone.utc).isoformat()}
