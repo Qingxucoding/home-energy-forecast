@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import pytest
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'src'))
-from topic7_energy.action5_dataset import PreparedSeries,prepare_series,input_at_position,supervised_at_position,candidate_table
+from home_energy.action5_dataset import PreparedSeries,prepare_series,input_at_position,supervised_at_position,candidate_table
 
 def source(n=600):
     return pd.date_range('2008-12-01',periods=n,freq='h'),np.arange(n,dtype=float)

@@ -4,8 +4,8 @@ import numpy as np
 import pandas as pd
 import pytest
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'src'))
-from topic7_energy.action5_dataset import prepare_series
-from topic7_energy.action6_forecasting import EnergyScale,fit_energy_scale,load_positions,materialize,seasonal_prediction,forecast_metrics,grouped_metrics,select_ridge_candidate
+from home_energy.action5_dataset import prepare_series
+from home_energy.action6_forecasting import EnergyScale,fit_energy_scale,load_positions,materialize,seasonal_prediction,forecast_metrics,grouped_metrics,select_ridge_candidate
 
 def series():
     i=pd.date_range('2008-12-20',periods=600,freq='h');v=1+np.arange(600,dtype=float)/100

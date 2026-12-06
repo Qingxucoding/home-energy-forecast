@@ -2,7 +2,7 @@
 
 每天在数据源时钟 00:00 发报，用过去 168 小时的用电和已知日历特征预测接下来 24 小时的用电量及日总量。冻结方案 **H33-v1.0** 将 H23 曲线与同总量的参考曲线按 80:20 混合，使小时形状的变化可与日总量的变化分开评估。
 
-[完整 Markdown 报告审阅稿](docs/论文写作/report.md) · [离线演示](demo/index.html) · [数据与完整复现前提](docs/DATA.md) · [归档与分发清单](docs/ARCHIVE.md)
+[研究报告](docs/论文写作/report.md) · [离线演示](demo/index.html) · [数据与完整复现前提](docs/DATA.md) · [归档与分发清单](docs/ARCHIVE.md)
 
 ![H33 日总量与小时分配流程](docs/论文写作/报告图表补充_20261203/a_h33_method.png)
 
@@ -33,7 +33,7 @@ python scripts/check_evidence.py
 
 ## 测试和图表
 
-用 Python 3.12 虚拟环境安装 [依赖锁](requirements.lock.txt)。图表需要等线、Noto Sans CJK 等中文字体，或用 `TOPIC7_CJK_FONT` 指定字体文件。
+用 Python 3.12 虚拟环境安装 [依赖锁](requirements.lock.txt)。图表需要等线、Noto Sans CJK 等中文字体，或用 `HOME_ENERGY_CJK_FONT` 指定字体文件。
 
 ```sh
 python -m pip install -r requirements.lock.txt
@@ -51,9 +51,9 @@ python scripts/plot_aggregate_slices.py
 
 | 路径 | 内容 |
 | --- | --- |
-| [src](src/topic7_energy) 与 [tests](tests) | 数据归箱、因果填补、时间切分、基线和 LSTM 阶段代码及测试 |
-| [H33](campaigns/20261202_topic7_fixed20_confirmation_75/code) | 固定混合、预测阶段与历史评价代码 |
-| [H36](campaigns/20261204_topic7_lstm_output_head_dev_80/code/train.py) | 直接与分解式 LSTM 的输出头及开发阶段实现 |
+| [src](src/home_energy) 与 [tests](tests) | 数据归箱、因果填补、时间切分、基线和 LSTM 阶段代码及测试 |
+| [H33](campaigns/h33-fixed20-confirmation/code) | 固定混合、预测阶段与历史评价代码 |
+| [H36](campaigns/h36-lstm-development/code/train.py) | 直接与分解式 LSTM 的输出头及开发阶段实现 |
 | [configs](configs) 与 [evidence](evidence) | 去除住户列表的协议摘要、冻结验收和可分发聚合指标 |
 | [H33 冻结回放](deliveries/H33-v1.0/README.md) | 原回放入口、资产依赖与授权环境说明 |
 

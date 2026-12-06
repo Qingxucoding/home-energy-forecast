@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "decision_id": "topic7_action5_all_choices_1A_to_6A_20261116",
+  "decision_id": "home_energy_action5_all_choices_1A_to_6A_20261116",
   "date": "2026-11-16",
   "status": "frozen_research_rules_runtime_state_in_manifests_and_progress",
   "user_choices": [
@@ -89,7 +89,7 @@
     "reference_is_not_additional_model_information": true,
     "day_residual_not_in_primary_search": true
   },
-  "protocol_id": "topic7_action5_protocol_v1.0_20261116",
+  "protocol_id": "home_energy_action5_protocol_v1.0_20261116",
   "version": "1.0",
   "technical_rules": {
     "status": "frozen_user_5A_6A",
@@ -284,7 +284,7 @@
       "data/manifests/uci235_hourly_strict_v1_20261114/preprocessing_manifest.json": "ccd055e9badd4d2c4de7e53755e5c9df1d92dde0ff93d9d9e52fe24d80d32093",
       "data/processed/uci235_hourly_strict_v1_20261114/hourly_observations.csv": "6b79b195eecf567dada86c8b3a9a0ce0bf11707697e5a242e1fe89f14d3d4aa4",
       "data/processed/uci235_hourly_strict_v1_20261114/hourly_series.npz": "1f494283e6539be2ff842b908cc1fb71871855a5ad5a7ebb3961bee7a9afb017",
-      "src/topic7_energy/preprocessing.py": "0af9091d5c5050cfcb606b4a1dc84f7f8299c3674c21dc1f2f3674a080ad3439",
+      "src/home_energy/preprocessing.py": "0af9091d5c5050cfcb606b4a1dc84f7f8299c3674c21dc1f2f3674a080ad3439",
       "data/manifests/uci235_20261114/dataset_manifest.json": "a4f4452f6a7e562c947f6f23543b46c79cd41682a2f8207a07d9964277d5ebd7"
     },
     "processed_dir": "data/processed/uci235_hourly_causal1h_v2_20261116",

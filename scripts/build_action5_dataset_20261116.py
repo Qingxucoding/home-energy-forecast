@@ -6,7 +6,7 @@ for k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS'):os.environ
 sys.path.insert(0,str(ROOT/'src'))
 import numpy as np
 import pandas as pd
-from topic7_energy.action5_dataset import prepare_series,candidate_table,supervised_at_position
+from home_energy.action5_dataset import prepare_series,candidate_table,supervised_at_position
 
 def sha(path):
     h=hashlib.sha256()
@@ -19,7 +19,7 @@ def write(path,value):
 
 def main():
     if os.name!='posix':
-        raise RuntimeError('Run only in verified topic7 cloud workspace')
+        raise RuntimeError('This historical CLI requires POSIX')
     protocol=ROOT/'configs/action5_protocol_v1.0_20261116.json';c=json.loads(protocol.read_text())
     if not c['full_research_protocol_frozen'] or c['user_choices'][-2:]!=['5A','6A']:
         raise RuntimeError('Research rules are not frozen')
@@ -88,7 +88,7 @@ def main():
                 x,y,b=supervised_at_position(s,p)
                 shapes.append({'role':role,'origin_pos':p,'x_shape':list(x.shape),'target_shape':list(y.shape),'weekly_reference_shape':list(b.shape),'finite':bool(np.isfinite(x).all() and np.isfinite(y).all()),'weekly_reference_first_24':bool(np.array_equal(b,x[:24,0]))})
         write(report/'window_shape_checks.json',shapes)
-        code_paths=['src/topic7_energy/preprocessing.py','src/topic7_energy/action5_dataset.py','tests/test_action5_dataset.py','scripts/build_action5_dataset_20261116.py','scripts/verify_action5_dataset_20261116.py','scripts/finalize_action5_data_20261116.py','configs/action5_protocol_v1.0_20261116.json']
+        code_paths=['src/home_energy/preprocessing.py','src/home_energy/action5_dataset.py','tests/test_action5_dataset.py','scripts/build_action5_dataset_20261116.py','scripts/verify_action5_dataset_20261116.py','scripts/finalize_action5_data_20261116.py','configs/action5_protocol_v1.0_20261116.json']
         write(report/'code_manifest.json',{'files':[{'path':p,'sha256':sha(ROOT/p)} for p in code_paths],'git_commit':None,'scope':'actual_preprocessing_code_not_forecast_training_implementation'})
         for rel,digest in dp['source_files_sha256'].items():
             if sha(ROOT/rel)!=digest:raise RuntimeError('Source changed during build: '+rel)
