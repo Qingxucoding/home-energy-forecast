@@ -1,0 +1,37 @@
+{
+  "stage": "independent",
+  "branch": "H36",
+  "question": "Does an explicit daily-total and hourly-share LSTM output improve on a direct hourly LSTM?",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "model": {
+    "hidden_size": 48,
+    "epochs": 24,
+    "batch_size": 512,
+    "learning_rate": 0.002,
+    "weight_decay": 0.0001,
+    "grad_clip": 1.0
+  },
+  "bootstrap": {
+    "days": [
+      7,
+      3,
+      14
+    ],
+    "draws": 2000,
+    "seed": 20261204,
+    "group_sizes": [
+      8
+    ]
+  },
+  "gates": {
+    "hourly_min": 0.05,
+    "rmse_max_degradation": 0.02,
+    "daily_max_degradation": 0.02,
+    "worst_max_degradation": 0.05,
+    "tail_min": 0.0
+  }
+}

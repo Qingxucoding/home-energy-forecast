@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "topic7_action4_strict_observed_v1",
+  "version": "1.0",
+  "declared_before_coverage_diagnostics": true,
+  "source_snapshot_id": "uci235_20261114",
+  "source_manifest": "data/manifests/uci235_20261114/dataset_manifest.json",
+  "source_manifest_sha256": "a4f4452f6a7e562c947f6f23543b46c79cd41682a2f8207a07d9964277d5ebd7",
+  "raw_primary_column": "Global_active_power",
+  "raw_primary_unit": "minute_averaged_kW",
+  "hour_energy_unit": "kWh",
+  "hour_bin": {
+    "clock": "naive_source_clock_no_timezone_assignment",
+    "closed": "left",
+    "label": "left",
+    "minute_label_bin": "[h,h+1h)",
+    "conservative_feature_release_at": "h+1h",
+    "physical_minute_interval_start_or_end_fact_verified": false
+  },
+  "lookback_hours": 168,
+  "horizon_hours": 24,
+  "model_feature_columns": [
+    "energy_kWh"
+  ],
+  "mask_is_model_feature": false,
+  "target_policy": "60_unique_aligned_source_minutes_with_finite_primary_measurements_no_imputation",
+  "primary_input_policy": "strict_observed_no_imputation",
+  "primary_selection_reason": "a_priori_conservative_start_preserve_observed_values_and_single_optimization_factor",
+  "diagnostic_input_policies": [
+    {
+      "id": "strict",
+      "max_forward_fill_hours": 0,
+      "role": "selected_primary"
+    },
+    {
+      "id": "causal_ffill_1h",
+      "max_forward_fill_hours": 1,
+      "role": "coverage_diagnostic_only"
+    },
+    {
+      "id": "causal_ffill_2h",
+      "max_forward_fill_hours": 2,
+      "role": "coverage_diagnostic_only"
+    },
+    {
+      "id": "causal_ffill_6h",
+      "max_forward_fill_hours": 6,
+      "role": "coverage_diagnostic_only"
+    }
+  ],
+  "forward_fill_age_measured_from_last_observed_hour_not_imputed_hour": true,
+  "target_mask_always_original_observed_mask": true,
+  "main_evaluation_candidate_clock_time": "00:00_source_clock",
+  "training_stride_frozen": false,
+  "training_candidate_origins": "each_in_span_hour_for_indexing_only_not_final_training_selection",
+  "split_dates_frozen": false,
+  "scaler_fitted": false,
+  "research_protocol_frozen": false,
+  "model_training_or_prediction_metrics_allowed_in_action4": false,
+  "processed_dir": "data/processed/uci235_hourly_strict_v1_20261114",
+  "manifest_dir": "data/manifests/uci235_hourly_strict_v1_20261114",
+  "report_dir": "reports/action4_preprocessing_20261114",
+  "preprocessing_protocol_frozen": true,
+  "preprocessing_freeze_scope": "hourly_observation_and_strict_input_target_window_rules_only"
+}

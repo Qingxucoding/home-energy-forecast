@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "intake_id": "uci235_20261114",
+  "dataset_id": 235,
+  "dataset_name": "Individual Household Electric Power Consumption",
+  "publisher_page": "https://archive.ics.uci.edu/dataset/235/individual%2Bhousehold%2Belectric%2Bpower%2Bconsumption",
+  "metadata_api": "https://archive.ics.uci.edu/api/dataset?id=235",
+  "archive_url": "https://archive.ics.uci.edu/static/public/235/individual%2Bhousehold%2Belectric%2Bpower%2Bconsumption.zip",
+  "license_id": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "doi": "10.24432/C58K54",
+  "expected_member": "household_power_consumption.txt",
+  "expected_columns": [
+    "Date",
+    "Time",
+    "Global_active_power",
+    "Global_reactive_power",
+    "Voltage",
+    "Global_intensity",
+    "Sub_metering_1",
+    "Sub_metering_2",
+    "Sub_metering_3"
+  ],
+  "timestamp_format": "%d/%m/%Y %H:%M:%S",
+  "timezone_policy": "preserve_naive_source_clock_no_timezone_inference",
+  "measurement_missing_tokens": [
+    "",
+    "?"
+  ],
+  "archive_size_limit_bytes": 104857600,
+  "uncompressed_size_limit_bytes": 1073741824,
+  "scope": "raw_data_acquisition_and_quality_only_no_training_or_split_selection"
+}

@@ -1,0 +1,46 @@
+{
+  "stage": "independent",
+  "candidate": "fixed20",
+  "source_sha256": "68a35598cc8e70898a7651c482216fb096a0a6910c2d180c616632dfc7a9b014",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "historical_limit": 0.05,
+  "relative_cap": 0.03,
+  "inner_selection_days": 56,
+  "comparators": [
+    "reference",
+    "g3",
+    "h23",
+    "h31",
+    "two_window"
+  ],
+  "design": {
+    "mechanism": "Issued forecast changes shape in every home by mixing 0.8 H23 with 0.2 of the causal 218 shape at H23 mass. Maximum absolute mass difference 2e-10 kWh. Verified before target access.",
+    "comparison": "Primary fixed 20 percent. For improvement over H31, require positive equal-home hourly point and seven-day paired interval lower bound above zero. Other arms describe decomposition.",
+    "fit": "Pick 218 on first train/validation. Refit on combined pre-test history. Fit H31 from disjoint earlier folds within training. Use only matured hourly lags at issuance.",
+    "safeguards": "Retain five 218 safeguards and seven-day paired interval. 3 and 14 days, household deletion and per seed are descriptive."
+  },
+  "gates": {
+    "hourly_min": 0.05,
+    "rmse_max_degradation": 0.02,
+    "daily_max_degradation": 0.02,
+    "worst_max_degradation": 0.05,
+    "tail_min": 0.0,
+    "hourly_vs_h31_min_exclusive": 0.0
+  },
+  "bootstrap": {
+    "days": [
+      7,
+      3,
+      14
+    ],
+    "draws": 2000,
+    "seed": 20261202,
+    "group_sizes": [
+      8
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "decomposition_vs_h33": {
+    "development": {
+      "daily_component": 0.02779556132014322,
+      "remainder": -0.0714887595879445,
+      "hourly": -0.04369319826780127
+    },
+    "independent": {
+      "daily_component": 0.08043498385632769,
+      "remainder": -0.06505964834085648,
+      "hourly": 0.015375335515471211
+    }
+  },
+  "diagnostic_scope": "retrospective frozen-component swaps and peak summaries"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "purpose": "action6_frozen_grid_pair_validation_only",
+  "pair_id": "action6_lstm_pair_grid5_seed17_20261116",
+  "pair_dir": "runs/action6_lstm_pair_grid5_seed17_20261116",
+  "report_dir": "reports/action6_neural_grid5_seed17_20261116",
+  "protocol_path": "configs/action5_protocol_v1.0_20261116.json",
+  "protocol_sha256": "f80aaaa0f94aaa245a41733b796461fc4569f8dcfc961834a5b4d9fedfdbbea1",
+  "dataset_manifest": "data/manifests/uci235_hourly_causal1h_v2_20261116/dataset_manifest.json",
+  "dataset_manifest_sha256": "b7a5bcdbdce66fb23b2eca2c9a5738aa360f109dfe1b80f98c1694d1ddc4c28a",
+  "scaler_path": "runs/action6_baselines_20261116T034017Z/scaler.json",
+  "scaler_sha256": "b683631f8f00c7d724bdba2237dcbff3ed1a6edb7a88e80b86b693f5e71f8bd2",
+  "grid_index": 5,
+  "hidden": 128,
+  "learning_rate": 0.0003,
+  "seed": 17,
+  "methods": [
+    "direct",
+    "weekly_residual"
+  ],
+  "count_toward_frozen_neural_validation_budget": true,
+  "neural_fits_in_this_pair": 2,
+  "full_grid_complete": false,
+  "formal_test_prediction_allowed": false,
+  "fresh_reload_atol_kWh": 1e-06,
+  "independent_metric_atol": 1e-12
+}

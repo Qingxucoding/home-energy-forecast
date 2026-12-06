@@ -1,0 +1,16 @@
+{
+  "purpose": "synthetic_environment_acceptance_only",
+  "research_accuracy_result": false,
+  "real_dataset_used": false,
+  "seed": 20261114,
+  "lookback": 168,
+  "horizon": 24,
+  "fit_samples": 32,
+  "check_samples": 8,
+  "batch_size": 8,
+  "hidden_size": 16,
+  "steps": 3,
+  "learning_rate": 0.001,
+  "dtype": "float32",
+  "unit": "fixture_units_not_observed_kWh"
+}

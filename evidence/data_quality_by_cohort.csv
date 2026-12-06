@@ -1,0 +1,5 @@
+﻿cohort,homes,candidate_origins,valid_origins,history_only_invalid,target_only_invalid,both_invalid,valid_origins_with_filled_history,total_filled_lags_in_valid_windows,score_period_hours,missing_observation_hours,score_period_hours_filled_for_input,valid_fraction,filled_history_fraction
+original,8,1266,1252,7,7,0,42,42,30384,30,7,0.9889415481832543,0.03354632587859425
+later,8,1272,1266,0,6,0,35,42,30528,7,7,0.9952830188679245,0.02764612954186414
+development,16,2537,2475,32,23,7,128,140,60888,260,27,0.9755616870319275,0.05171717171717172
+h36_independent,8,1217,1180,29,5,3,7,7,29208,136,8,0.9695973705834018,0.005932203389830509

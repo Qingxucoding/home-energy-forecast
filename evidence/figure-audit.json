@@ -1,0 +1,20 @@
+{
+  "origins_by_stage": {
+    "original": 1252,
+    "later": 1266,
+    "development": 2475
+  },
+  "matched_h33_hourly_mae_improvement_vs_h23_percent": {
+    "original": 0.2959087812194047,
+    "later": 0.9411757077296606
+  },
+  "max_h23_h33_daily_total_difference_kwh": {
+    "original": 7.105427357601002e-15,
+    "later": 1.4210854715202004e-14,
+    "development": 7.105427357601002e-15
+  },
+  "new_fits": 0,
+  "new_forecasts": 0,
+  "new_independent_scores": 0,
+  "new_raw_meter_reads": 0
+}

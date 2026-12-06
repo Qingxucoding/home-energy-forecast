@@ -1,0 +1,59 @@
+{
+  "status": "independent_pass_and_delivery_frozen",
+  "stage": "independent",
+  "candidate": "fixed20",
+  "origins": 1252,
+  "independent_score_times": 1,
+  "permanent_exposure": true,
+  "independent_target_met": true,
+  "hourly_mae_gain_vs_218": 0.05525500768506994,
+  "hourly_mae_gain_vs_h31": 0.002882809019007032,
+  "paired_ci95_vs_218": [
+    0.04413904752184665,
+    0.06482904797058676
+  ],
+  "paired_ci95_vs_h31": [
+    0.000981431542981935,
+    0.004780261275891793
+  ],
+  "all_checks": {
+    "hourly": true,
+    "rmse": true,
+    "daily": true,
+    "worst": true,
+    "tail": true,
+    "paired_vs_218": true,
+    "paired_vs_h31": true,
+    "h31_gain": true,
+    "mechanism": true
+  },
+  "browser": {
+    "status": "passed",
+    "utc": "2026-12-02T14:26:03.159Z",
+    "browser": "Microsoft Edge Chromium 158.0.4370.45",
+    "offline": true,
+    "viewports": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "checks": [
+      "eight households and archived sample selections",
+      "keyboard hour control",
+      "six rendered series",
+      "daily total conservation and independently calculated MAE",
+      "24-row CSV",
+      "no horizontal overflow",
+      "no external requests or runtime errors"
+    ]
+  },
+  "historical_replay": {
+    "n": 72,
+    "max_abs_delta_kwh": 0.0
+  }
+}

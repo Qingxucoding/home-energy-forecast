@@ -1,0 +1,82 @@
+{
+  "scope": "retrospective reporting on three archived independent batches; no new scoring or fits",
+  "metric_order": [
+    "hourly_mae",
+    "hourly_rmse",
+    "daily_total_mae"
+  ],
+  "fraction_units": true,
+  "common_valid_days_across_all_24_homes": 0,
+  "calendar_days_with_at_least_one_valid_origin_in_each_cohort": 162,
+  "cohorts": {
+    "h33": {
+      "origins": 1252,
+      "equal_home_gain_vs_218": [
+        0.055255007685069926,
+        0.03412028836510711,
+        0.010571177007900348
+      ],
+      "household_hourly_wins": 8,
+      "median_home_hourly_gain": 0.03741877265722482,
+      "seven_day_hourly_gain_ci95_vs_218": [
+        0.04413904752184665,
+        0.06482904797058676
+      ],
+      "common_valid_calendar_days_all_eight": 10,
+      "calendar_days_with_any_valid_origin": 282,
+      "h33_vs_h23_at_same_daily_total": {
+        "hourly_gain": 0.002959087812194061,
+        "seven_day_hourly_gain_ci95": [
+          0.0007969773770317928,
+          0.005195887480702725
+        ]
+      }
+    },
+    "h34": {
+      "origins": 1266,
+      "equal_home_gain_vs_218": [
+        0.04928107332386299,
+        -0.0029051767041304577,
+        -0.03756404029814139
+      ],
+      "household_hourly_wins": 8,
+      "median_home_hourly_gain": 0.04057641210194979,
+      "seven_day_hourly_gain_ci95_vs_218": [
+        0.041372155050130165,
+        0.056849083548283746
+      ],
+      "common_valid_calendar_days_all_eight": 60,
+      "calendar_days_with_any_valid_origin": 239,
+      "h33_vs_h23_at_same_daily_total": {
+        "hourly_gain": 0.00941175707729651,
+        "seven_day_hourly_gain_ci95": [
+          0.007732406856775448,
+          0.01114870209370975
+        ]
+      }
+    },
+    "h36": {
+      "origins": 1180,
+      "equal_home_gain_vs_218": [
+        0.03445783355967569,
+        0.001086819359544619,
+        -0.007484327258799411
+      ],
+      "household_hourly_wins": 7,
+      "median_home_hourly_gain": 0.04618806933891889,
+      "seven_day_hourly_gain_ci95_vs_218": [
+        0.0214844558799057,
+        0.04915991958980297
+      ],
+      "common_valid_calendar_days_all_eight": 0,
+      "calendar_days_with_any_valid_origin": 236,
+      "h33_vs_h23_at_same_daily_total": {
+        "hourly_gain": 0.009352879804029768,
+        "seven_day_hourly_gain_ci95": [
+          0.006848511307851078,
+          0.011772444436706121
+        ]
+      }
+    }
+  }
+}

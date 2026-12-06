@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "stage": "action6_classical_baselines_validation_only",
+  "run_id": "action6_baselines_20261116T034017Z",
+  "protocol_path": "configs/action5_protocol_v1.0_20261116.json",
+  "protocol_sha256": "f80aaaa0f94aaa245a41733b796461fc4569f8dcfc961834a5b4d9fedfdbbea1",
+  "dataset_manifest": "data/manifests/uci235_hourly_causal1h_v2_20261116/dataset_manifest.json",
+  "dataset_manifest_sha256": "b7a5bcdbdce66fb23b2eca2c9a5738aa360f109dfe1b80f98c1694d1ddc4c28a",
+  "run_dir": "runs/action6_baselines_20261116T034017Z",
+  "report_dir": "reports/action6_baselines_20261116",
+  "models": [
+    "daily_seasonal_naive",
+    "weekly_seasonal_naive",
+    "ridge_frozen_alpha_grid"
+  ],
+  "roles": [
+    "train_hourly",
+    "validation_daily"
+  ],
+  "modeling_data_end_exclusive": "2010-01-01T00:00:00",
+  "training_data_end_exclusive": "2009-01-01T00:00:00",
+  "expected_train_origins": 15989,
+  "expected_validation_origins": 325,
+  "horizon_hours": 24,
+  "expected_ridge_fits": 9,
+  "cpu_blas_threads": 2,
+  "gpu_compute_requested": false,
+  "neural_models_in_this_entry": false,
+  "formal_test_prediction_allowed": false,
+  "final_refit_in_this_entry": false,
+  "metric_crosscheck_atol": 1e-12,
+  "reloaded_prediction_atol_kWh": 1e-10,
+  "ridge_normal_equation_relative_tolerance": 1e-8,
+  "actual_unit_price": null
+}

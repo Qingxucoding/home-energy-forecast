@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>家庭能耗预测 · H33-v1.0</title>
+<style>
+  :root { font: 15px/1.5 system-ui, "Microsoft YaHei", sans-serif; color: #172f39;
+    background: #f1f5f4; --muted: #4c646d; --line: #cbdad7; --green: #006d59; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .wrap { max-width: 1032px; margin: auto; padding: 0 22px; }
+  header { background: white; border-bottom: 1px solid var(--line); padding: 20px 0; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: clamp(23px, 5vw, 31px); }
+  h2 { font-size: 17px; margin-bottom: 10px; }
+  .note { color: var(--muted); font-size: 13px; }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 20px 0; }
+  .stat, .workspace { border: 1px solid var(--line); border-radius: 9px; background: white; }
+  .stat { padding: 12px 14px; }
+  .stat strong { display: block; color: var(--green); font-size: clamp(16px, 3vw, 24px); font-variant-numeric: tabular-nums; }
+  .workspace { margin-bottom: 24px; }
+  .controls { display: grid; grid-template-columns: 1fr 1.4fr .7fr auto;
+    align-items: end; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+  label { font-size: 13px; }
+  select, button { font: inherit; color: inherit; background: white; border: 1px solid #aebfbc; border-radius: 5px;
+    min-height: 36px; padding: 5px 8px; }
+  select { display: block; margin-top: 5px; width: 100%; }
+  button { cursor: pointer; white-space: nowrap; }
+  button:hover { background: #e2f2eb; }
+  :focus-visible { outline: 2px solid #007b68; outline-offset: 3px; }
+  .panel { padding: 15px 18px; }
+  #legend, .slider { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 15px; }
+  #legend { margin-bottom: 7px; color: var(--muted); font-size: 13px; }
+  #legend span { display: inline-flex; gap: 5px; align-items: center; }
+  #legend i { width: 13px; border-top: 3px solid var(--color); }
+  #plot { display: block; width: 100%; height: 285px; touch-action: pan-y; }
+  .slider { margin: 9px 0; }
+  .slider input { flex: 1; min-width: 40px; accent-color: var(--green); }
+  dl { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; margin: 10px 0 16px; }
+  dt { color: var(--muted); font-size: 12px; }
+  dd { margin: 2px 0; font-size: 14px; font-variant-numeric: tabular-nums; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 5px; font-size: 13px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 7px 4px; text-align: right; border-bottom: 1px solid var(--line); }
+  th:first-child { text-align: left; }
+  #replay-error:empty { display: none; }
+  @media (max-width: 620px) {
+    .wrap { padding: 0 12px; }
+    .controls { grid-template-columns: 1fr 1.25fr; padding: 11px; }
+    .stats { gap: 6px; margin: 12px 0; }
+    .stat, .panel { padding: 10px; }
+    #plot { height: 225px; }
+    dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>家庭能耗预测 · H33-v1.0</h1>
+  <p class="note">离线演示 · 合成样例 · 小时用电量（kWh）</p>
+</div></header>
+<main class="wrap">
+  <section class="stats" aria-label="独立验收概览">
+    <div class="stat"><span class="note">归档验收 · 相对 218 小时 MAE 改善</span><strong id="hourly-gain"></strong><span class="note" id="interval"></span></div>
+    <div class="stat"><span class="note">相对 H31 小时 MAE 改善</span><strong id="h31-gain"></strong><span class="note" id="h31-interval"></span></div>
+    <div class="stat"><span class="note">独立预测起点</span><strong id="origin-count"></strong><span class="note">8 户 · 3 个种子</span></div>
+  </section>
+  <section class="workspace" aria-label="合成预测样例">
+    <div class="controls">
+      <label for="house">合成样例<select id="house"></select></label>
+      <label for="origin">预测起点<select id="origin"></select></label>
+      <label for="seed">种子<select id="seed"></select></label>
+      <button id="export" type="button">导出 CSV</button>
+    </div>
+    <div class="panel">
+      <h2>24 小时预测与合成目标</h2>
+      <div id="legend"></div>
+      <canvas id="plot" role="img" aria-label="逐小时合成目标、H33、218 强基线、H31、H23 和 G3 用电量曲线"></canvas>
+      <div class="slider"><label for="hour">查看小时</label><input id="hour" type="range" min="0" max="23" value="0">
+        <output id="hour-label" for="hour">00:00</output></div>
+      <dl id="readout" aria-live="polite"></dl>
+      <h2>所选起点误差</h2>
+      <p class="note" id="policy"></p>
+      <table aria-label="所选起点误差">
+        <thead><tr><th scope="col">方案</th><th scope="col">小时 MAE</th><th scope="col">小时 RMSE</th><th scope="col">日总量 MAE</th></tr></thead>
+        <tbody id="metrics"></tbody>
+      </table>
+      <p class="note">单位为 kWh。图中的日期、目标和曲线均由合成脚本生成。上方卡片为原验收聚合结果。</p>
+    </div>
+  </section>
+  <p id="replay-error" role="alert"></p>
+</main>
+<script type="application/json" id="payload">__FROZEN_PAYLOAD__</script>
+<script>
+  "use strict";
+  const get = id => document.getElementById(id);
+  const lineStyles = [
+    {key: "actual", name: "合成目标", color: "#28363d", dash: []},
+    {key: "fixed20", name: "H33", color: "#00705c", dash: []},
+    {key: "baseline", name: "218 强基线", color: "#9b4717", dash: [8, 4]},
+    {key: "h23", name: "H23", color: "#59438e", dash: [3, 5]},
+    {key: "h31", name: "H31", color: "#006599", dash: [10, 4, 2, 4]},
+    {key: "g3", name: "G3", color: "#8b3259", dash: [5, 4]},
+  ];
+  const labelHour = hour => String(hour).padStart(2, "0") + ":00";
+  const number = value => value.toFixed(3);
+  const percent = value => (100 * value).toFixed(2) + "%";
+  const sum = values => values.reduce((total, value) => total + value, 0);
+  const tag = (name, value) => Object.assign(document.createElement(name), {textContent: value});
+  const option = (element, value, text = value) => element.add(new Option(text, value));
+  const data = JSON.parse(get("payload").textContent);
+  const chart = get("plot");
+  let selected;
+  let plotWidth;
+
+  function draw() {
+    const {width, height} = chart.getBoundingClientRect();
+    const density = window.devicePixelRatio || 1;
+    chart.width = Math.round(width * density);
+    chart.height = Math.round(height * density);
+    const ctx = chart.getContext("2d");
+    ctx.scale(density, density);
+    const allValues = lineStyles.flatMap(({key}) => selected.values[key]);
+    const floor = Math.min(0, ...allValues);
+    const span = Math.max(0.1, Math.max(...allValues) - floor) * 1.08;
+    const left = 43, top = 12, right = width - 14, bottom = height - 23;
+    plotWidth = right - left;
+    const x = hour => left + plotWidth * hour / 23;
+    const y = value => bottom - (bottom - top) * (value - floor) / span;
+    ctx.font = "11px system-ui";
+    ctx.fillStyle = "#4c646d";
+    ctx.textAlign = "right";
+    ctx.strokeStyle = "#d5e0de";
+    for (let i = 0; i <= 4; i++) {
+      const value = floor + span * i / 4;
+      ctx.beginPath();
+      ctx.moveTo(left, y(value));
+      ctx.lineTo(right, y(value));
+      ctx.stroke();
+      ctx.fillText(value.toFixed(2), left - 6, y(value) + 4);
+    }
+    for (const hour of [0, 6, 12, 18, 23]) {
+      ctx.textAlign = hour === 0 ? "left" : hour === 23 ? "right" : "center";
+      ctx.fillText(labelHour(hour), x(hour), bottom + 16);
+    }
+    const hour = Number(get("hour").value);
+    ctx.strokeStyle = "#93a8a6";
+    ctx.beginPath();
+    ctx.moveTo(x(hour), top);
+    ctx.lineTo(x(hour), bottom);
+    ctx.stroke();
+    for (const style of [...lineStyles.filter(s => s.key !== "fixed20"), lineStyles[1]]) {
+      ctx.lineWidth = style.key === "fixed20" ? 2.5 : 1.5;
+      ctx.strokeStyle = ctx.fillStyle = style.color;
+      ctx.setLineDash(style.dash);
+      ctx.beginPath();
+      selected.values[style.key].forEach((value, lead) => {
+        if (lead === 0) ctx.moveTo(x(lead), y(value));
+        else ctx.lineTo(x(lead), y(value));
+      });
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(x(hour), y(selected.values[style.key][hour]), 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function showHour() {
+    const hour = Number(get("hour").value);
+    get("hour-label").textContent = labelHour(hour);
+    get("readout").replaceChildren(...lineStyles.map(({key, name}) => {
+      const group = document.createElement("div");
+      group.append(tag("dt", name), tag("dd", number(selected.values[key][hour]) + " kWh"));
+      return group;
+    }));
+    draw();
+  }
+
+  function selectExample() {
+    const house = get("house").value, seed = get("seed").value;
+    const {examples, policy} = data.households[house];
+    const row = examples[Number(get("origin").value)];
+    const values = {actual: row.actual, baseline: row.baseline, ...row.seeds[seed]};
+    selected = {house, seed, origin: row.origin, values};
+    const h31 = policy.mode === "reference"
+      ? "采用 218 强基线"
+      : policy.weight === 0 ? "保留 H23" : "混入 " + percent(policy.weight) + " 的参考形状";
+    get("policy").textContent = "H33 按 20% 混入参考形状并保持 H23 日总量。示例中的 H31 " + h31 + "。";
+    get("metrics").replaceChildren(...lineStyles.slice(1).map(({key, name}) => {
+      const error = values[key].map((value, hour) => value - values.actual[hour]);
+      const row = document.createElement("tr");
+      const nameCell = tag("th", name);
+      nameCell.scope = "row";
+      const metrics = [sum(error.map(Math.abs)) / 24, Math.sqrt(sum(error.map(value => value ** 2)) / 24), Math.abs(sum(error))];
+      row.append(nameCell, ...metrics.map(value => tag("td", number(value))));
+      return row;
+    }));
+    showHour();
+  }
+
+  function selectHouse() {
+    const origins = get("origin");
+    origins.replaceChildren();
+    data.households[get("house").value].examples.forEach((row, i) => option(origins, i, row.origin.replace("T", " ").slice(0, 16)));
+    selectExample();
+  }
+
+  function download() {
+    const {house, seed, origin, values} = selected;
+    const header = "hour,synthetic_target_kwh,h33_kwh,baseline218_kwh,h23_kwh,h31_kwh,g3_kwh";
+    const rows = values.actual.map((_, hour) => [labelHour(hour), ...lineStyles.map(({key}) => values[key][hour])].join(","));
+    const csv = [header, ...rows, ""].join(String.fromCharCode(10));
+    const anchor = document.createElement("a");
+    anchor.href = URL.createObjectURL(new Blob([csv], {type: "text/csv;charset=utf-8"}));
+    anchor.download = "H33-synthetic_" + house + "_" + origin.slice(0, 10) + "_s" + seed + ".csv";
+    anchor.click();
+    setTimeout(() => URL.revokeObjectURL(anchor.href), 1000);
+  }
+
+  try {
+    get("hourly-gain").textContent = percent(data.summary.vs_218[0]);
+    const displayInterval = ([low, high]) => "七日 95% 区间 " + percent(low) + "–" + percent(high);
+    get("interval").textContent = displayInterval(data.summary.ci95_218);
+    get("h31-gain").textContent = percent(data.summary.vs_h31[0]);
+    get("h31-interval").textContent = displayInterval(data.summary.ci95_h31);
+    get("origin-count").textContent = data.summary.origins.toLocaleString("zh-CN");
+    Object.keys(data.households).forEach(house => option(get("house"), house));
+    [17, 29, 43].forEach(seed => option(get("seed"), seed));
+    for (const {name, color, dash} of lineStyles) {
+      const sample = document.createElement("i");
+      sample.style.setProperty("--color", color);
+      if (dash.length) sample.style.borderTopStyle = "dashed";
+      const entry = tag("span", name);
+      entry.prepend(sample);
+      get("legend").append(entry);
+    }
+    get("house").addEventListener("change", selectHouse);
+    get("origin").addEventListener("change", selectExample);
+    get("seed").addEventListener("change", selectExample);
+    get("hour").addEventListener("input", showHour);
+    get("export").addEventListener("click", download);
+    chart.addEventListener("pointerdown", event => {
+      const offset = event.clientX - chart.getBoundingClientRect().left - 43;
+      get("hour").value = Math.max(0, Math.min(23, Math.round(23 * offset / plotWidth)));
+      showHour();
+    });
+    selectHouse();
+    new ResizeObserver(draw).observe(chart);
+  } catch (error) {
+    get("replay-error").textContent = "加载失败：" + error.message;
+    throw error;
+  }
+</script>
+</body>
+</html>
