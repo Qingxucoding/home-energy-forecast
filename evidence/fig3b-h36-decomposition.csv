@@ -1,0 +1,3 @@
+cohort,cohort_label,homes,origins,baseline,normalizer,daily_component_pp,remainder_pp,net_change_pp
+development,Development,16,2475,H33,each_home_H33_hourly_MAE,2.77955613201432200,-7.1488759587944500,-4.36931982678012700
+independent,Independent,8,1180,H33,each_home_H33_hourly_MAE,8.04349838563276900,-6.50596483408564800,1.537533551547121100

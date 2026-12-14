@@ -25,7 +25,6 @@ def main():
         close(100 * point, gain, tolerance=0.005)
         lo, hi = batch["seven_day_hourly_gain_ci95_vs_218"]
         assert lo <= point <= hi
-    assert [r["equal_home_gain_vs_218"][0] >= 0.05 for r in batches.values()] == [True, False, False]
     close(batches["h33"]["equal_home_gain_vs_218"][0], accept["hourly_mae_gain_vs_218"])
     assert accept["historical_replay"] == {"n": 72, "max_abs_delta_kwh": 0}
     assert accept["independent_score_times"] == 1

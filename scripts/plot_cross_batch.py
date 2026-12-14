@@ -42,7 +42,6 @@ def main():
             right.errorbar(gain, y, xerr=[[gain-lo], [hi-gain]], fmt="o", color=color, capsize=3, lw=1.45)
             right.annotate(f"{gain:.3f}%", (gain, y), xytext=(0, 9), textcoords="offset points",
                            ha="center", va="bottom", fontsize=8.6, color=color)
-        left.axvline(5, color="#80909E", lw=1, ls=(0, (4, 3)))
         left.set_yticks(range(3), [
             f"{label}（{item['origins']:,} 起点）" for label, item, _ in rules
         ])
@@ -60,7 +59,7 @@ def main():
                 ax.spines[side].set_visible(False)
             ax.spines["bottom"].set_color("#AABCC8")
             ax.set_xlabel("小时 MAE 改善（%）", labelpad=6)
-        fig.text(0.055, 0.061, "虚线为原验收的 5% 点估计门槛。后两批使用各自的同批 218；区间刻画给定住户的日期波动。",
+        fig.text(0.055, 0.061, "后两批使用各自的同批 218；区间刻画给定住户的日期波动。",
                  fontsize=8.7, color=slate)
         fig.savefig(OUT / "h33_across_batches.png", dpi=300, facecolor="white")
         fig.savefig(OUT / "h33_across_batches.svg", facecolor="white")

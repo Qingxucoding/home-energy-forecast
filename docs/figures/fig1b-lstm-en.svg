@@ -1,0 +1,304 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:xlink="http://www.w3.org/1999/xlink" style="background:#fff;color-scheme:light;" version="1.1" width="5.5in" height="4.03710046in" viewBox="-8 -8 876 643" class="print-root"><rect x="-8" y="-8" width="876" height="643" fill="#fff" /><defs><html:style id="MJX-SVG-styles">
+mjx-container[overflow="scroll"][display] {
+  overflow: auto clip;
+  min-width: initial !important;
+}
+
+mjx-container[overflow="truncate"][display] {
+  overflow: hidden clip;
+  min-width: initial !important;
+}
+
+mjx-container[display] {
+  display: block;
+  text-align: center;
+  justify-content: center;
+  margin: .7em 0;
+  padding: .3em 2px;
+}
+
+mjx-container[display][width="full"] {
+  display: flex;
+}
+
+mjx-container[justify="left"] {
+  text-align: left;
+  justify-content: left;
+}
+
+mjx-container[justify="right"] {
+  text-align: right;
+  justify-content: right;
+}
+
+mjx-container[jax="SVG"] {
+  direction: ltr;
+  white-space: nowrap;
+}
+
+mjx-container[jax="SVG"] &gt; svg {
+  overflow: visible;
+  min-height: 1px;
+  min-width: 1px;
+}
+
+mjx-container[jax="SVG"] &gt; svg a {
+  fill: blue;
+  stroke: blue;
+}
+
+rect[data-sre-highlighter-added]:has(+ .mjx-selected), rect[data-sre-highlighter-bbox].mjx-selected {
+  stroke: black;
+  stroke-width: 80px;
+}
+
+@media (prefers-color-scheme: dark) {
+  rect[data-sre-highlighter-added]:has(+ .mjx-selected), rect[data-sre-highlighter-bbox].mjx-selected {
+    stroke: #C8C8C8;
+  }
+}
+
+mjx-container[jax="SVG"] mjx-break {
+  white-space: normal;
+  line-height: 0;
+  clip-path: rect(0 0 0 0);
+  font-family: MJX-ZERO ! important;
+}
+
+mjx-break[size="0"] {
+  letter-spacing: -0.999em;
+}
+
+mjx-break[size="1"] {
+  letter-spacing: -0.889em;
+}
+
+mjx-break[size="2"] {
+  letter-spacing: -0.833em;
+}
+
+mjx-break[size="3"] {
+  letter-spacing: -0.778em;
+}
+
+mjx-break[size="4"] {
+  letter-spacing: -0.722em;
+}
+
+mjx-break[size="5"] {
+  letter-spacing: -0.667em;
+}
+
+mjx-container[jax="SVG"] mjx-break[newline]::before {
+  white-space: pre;
+  content: "\A";
+}
+
+mjx-break[newline] + svg[width="0.054ex"] {
+  margin-right: -1px;
+}
+
+mjx-break[prebreak] {
+  letter-spacing: -.999em;
+}
+
+@font-face /* zero */ {
+  font-family: MJX-ZERO;
+  src: url(data:application/x-font-woff;charset=utf-8;base64,T1RUTwAJAIAAAwAQQ0ZGIGnFMZkAAARQAAAAlE9TLzJpUWOBAAABAAAAAGBjbWFwAAwAUwAABAQAAAAsaGVhZCFRvpAAAACcAAAANmhoZWEC8AD9AAAA1AAAACRobXR4A+gAAAAABOQAAAAIbWF4cAACUAAAAAD4AAAABm5hbWVNb8+2AAABYAAAAqNwb3N0AAMAAAAABDAAAAAgAAEAAAABAABVWOu4Xw889QADA+gAAAAA3ym+2AAAAADfKb7YAAAAAAPoAAAAAAADAAIAAAAAAAAAAQAAAu79EgAAA+gAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAIAAFAAAAIAAAADA+gB9AAFAAACigK7AAAAjAKKArsAAAHfADEBAgAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAABYWFhYAEAAIAAgAu79EgAAAu4C7gAAAAEAAAAAAXcAAAAgACAAAAAAACIBngABAAAAAAAAAAEAQQABAAAAAAABAAsAAAABAAAAAAACAAcAIQABAAAAAAADABUAxgABAAAAAAAEABMANgABAAAAAAAFAAsApQABAAAAAAAGABIAbwABAAAAAAAHAAEAQQABAAAAAAAIAAEAQQABAAAAAAAJAAEAQQABAAAAAAAKAAEAQQABAAAAAAALAAEAQQABAAAAAAAMAAEAQQABAAAAAAANAAEAQQABAAAAAAAOAAEAQQABAAAAAAAQAAsAAAABAAAAAAARAAcAIQADAAEECQAAAAIAXwADAAEECQABABYACwADAAEECQACAA4AKAADAAEECQADACoA2wADAAEECQAEACYASQADAAEECQAFABYAsAADAAEECQAGACQAgQADAAEECQAHAAIAXwADAAEECQAIAAIAXwADAAEECQAJAAIAXwADAAEECQAKAAIAXwADAAEECQALAAIAXwADAAEECQAMAAIAXwADAAEECQANAAIAXwADAAEECQAOAAIAXwADAAEECQAQABYACwADAAEECQARAA4AKG1qeC1sbS16ZXJvAG0AagB4AC0AbABtAC0AegBlAHIAb1JlZ3VsYXIAUgBlAGcAdQBsAGEAcm1qeC1sbS16ZXJvIFJlZ3VsYXIAbQBqAHgALQBsAG0ALQB6AGUAcgBvACAAUgBlAGcAdQBsAGEAcm1qeC1sbS16ZXJvUmVndWxhcgBtAGoAeAAtAGwAbQAtAHoAZQByAG8AUgBlAGcAdQBsAGEAclZlcnNpb24gMC4xAFYAZQByAHMAaQBvAG4AIAAwAC4AMSA6bWp4LWxtLXplcm8gUmVndWxhcgAgADoAbQBqAHgALQBsAG0ALQB6AGUAcgBvACAAUgBlAGcAdQBsAGEAcgAAAAABAAMAAQAAAAwABAAgAAAABAAEAAEAAAAg//8AAAAg////4QABAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAEAQABAQETbWp4LWxtLXplcm9SZWd1bGFyAAEBASf4GwD4HAL4HQP4HgSLi/mC+nwFHQAAAIYPHQAAAIkRix0AAACUEgAFAQEMHyoxNlZlcnNpb24gMC4xbWp4LWxtLXplcm8gUmVndWxhcm1qeC1sbS16ZXJvUmVndWxhcnNwYWNlAAAAAYsAAgEBAwaLDvp8DgAAAAAD6AAA) format("woff");
+}
+
+g[data-mml-node="merror"] &gt; g {
+  fill: red;
+  stroke: red;
+}
+
+g[data-mml-node="merror"] &gt; rect[data-background] {
+  fill: yellow;
+  stroke: none;
+}
+
+g[data-mml-node="mtable"] &gt; line[data-line], svg[data-table] &gt; g &gt; line[data-line] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] &gt; rect[data-frame], svg[data-table] &gt; g &gt; rect[data-frame] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] &gt; .mjx-dashed, svg[data-table] &gt; g &gt; .mjx-dashed {
+  stroke-dasharray: 140;
+}
+
+g[data-mml-node="mtable"] &gt; .mjx-dotted, svg[data-table] &gt; g &gt; .mjx-dotted {
+  stroke-linecap: round;
+  stroke-dasharray: 0,140;
+}
+
+g[data-mml-node="mtable"] &gt; g &gt; svg {
+  overflow: visible;
+}
+
+[jax="SVG"] mjx-tool {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+[jax="SVG"] mjx-tool &gt; mjx-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+mjx-tool &gt; mjx-tip {
+  display: inline-block;
+  line-height: 0;
+  padding: .2em;
+  border: 1px solid #888;
+  background-color: #F8F8F8;
+  color: black;
+  box-shadow: 2px 2px 5px #AAAAAA;
+}
+
+g[data-mml-node="maction"][data-toggle] {
+  cursor: pointer;
+}
+
+mjx-status {
+  display: block;
+  position: fixed;
+  left: 1em;
+  bottom: 1em;
+  min-width: 25%;
+  padding: .2em .4em;
+  border: 1px solid #888;
+  font-size: 90%;
+  background-color: #F8F8F8;
+  color: black;
+}
+
+g[data-mjx-collapsed] {
+  fill: #55F;
+}
+
+@media (prefers-color-scheme: dark) /* svg maction */ {
+  mjx-tool &gt; mjx-tip {
+    background-color: #303030;
+      color: #E0E0E0;
+      box-shadow: 2px 2px 5px #000;
+  }
+  mjx-status {
+    background-color: #303030;
+      color: #E0E0E0;
+  }
+  g[data-mjx-collapsed] {
+    fill: #88F;
+  }
+}
+
+foreignObject[data-mjx-xml] {
+  font-family: initial;
+  line-height: normal;
+  overflow: visible;
+}
+
+foreignObject[data-mjx-html] {
+  overflow: visible;
+}
+
+mjx-measure-xml {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-block;
+  line-height: normal;
+  white-space: normal;
+}
+
+mjx-html {
+  display: inline-block;
+  line-height: normal;
+  text-align: initial;
+  white-space: initial;
+}
+
+mjx-html-holder {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+}
+
+mjx-container[jax="SVG"] path[data-c], mjx-container[jax="SVG"] use[data-c] {
+  stroke-width: 3;
+}
+</html:style><html:style type="text/css">
+                .MathJax svg { shape-rendering: crispEdges; }
+        </html:style></defs><rect fill="#FFFFFF" width="100%" height="100%" x="0" y="0" style="fill: rgb(255, 255, 255);" /><g><g data-cell-id="0"><g data-cell-id="1"><g data-cell-id="panel-title"><text x="0.0" y="26.5" font-family="Arial, sans-serif" font-size="25.0" font-weight="700" text-anchor="start" fill="#182633">(b) Direct and factorized LSTMs</text></g><g data-cell-id="input"><g transform="translate(0.5,0.5)"><rect x="125" y="52" width="610" height="74" rx="4.5" ry="4.5" fill="#f8fafb" stroke="#4c6370" stroke-width="1.35" pointer-events="all" style="fill: rgb(248, 250, 251); stroke: rgb(76, 99, 112);" /></g></g><g data-cell-id="input-label-title"><text x="430.0" y="77.96000000000001" font-family="Arial, sans-serif" font-size="19.0" font-weight="700" text-anchor="middle" fill="#182633">168-hour consumption history and known calendar</text></g><g data-cell-id="input-label-history"><text x="135.0" y="107.1" font-family="Arial, sans-serif" font-size="15.0" font-weight="400" text-anchor="start" fill="#182633">History: seven 24-hour vectors in chronological order</text></g><g data-cell-id="input-glyph-history"><g /><g data-cell-id="input-glyph-history-day-1"><g transform="translate(0.5,0.5)"><rect x="564" y="95" width="14" height="13" fill="#ebf1f5" stroke="#64808e" stroke-width="1.1" pointer-events="all" style="fill: rgb(235, 241, 245); stroke: rgb(100, 128, 142);" /></g></g><g data-cell-id="input-glyph-history-day-2"><g transform="translate(0.5,0.5)"><rect x="582" y="95" width="14" height="13" fill="#ebf1f5" stroke="#64808e" stroke-width="1.1" pointer-events="all" style="fill: rgb(235, 241, 245); stroke: rgb(100, 128, 142);" /></g></g><g data-cell-id="input-glyph-history-day-3"><g transform="translate(0.5,0.5)"><rect x="600" y="95" width="14" height="13" fill="#ebf1f5" stroke="#64808e" stroke-width="1.1" pointer-events="all" style="fill: rgb(235, 241, 245); stroke: rgb(100, 128, 142);" /></g></g><g data-cell-id="input-glyph-history-day-4"><g transform="translate(0.5,0.5)"><rect x="618" y="95" width="14" height="13" fill="#ebf1f5" stroke="#64808e" stroke-width="1.1" pointer-events="all" style="fill: rgb(235, 241, 245); stroke: rgb(100, 128, 142);" /></g></g><g data-cell-id="input-glyph-history-day-5"><g transform="translate(0.5,0.5)"><rect x="636" y="95" width="14" height="13" fill="#ebf1f5" stroke="#64808e" stroke-width="1.1" pointer-events="all" style="fill: rgb(235, 241, 245); stroke: rgb(100, 128, 142);" /></g></g><g data-cell-id="input-glyph-history-day-6"><g transform="translate(0.5,0.5)"><rect x="654" y="95" width="14" height="13" fill="#ebf1f5" stroke="#64808e" stroke-width="1.1" pointer-events="all" style="fill: rgb(235, 241, 245); stroke: rgb(100, 128, 142);" /></g></g><g data-cell-id="input-glyph-history-day-7"><g transform="translate(0.5,0.5)"><rect x="672" y="95" width="14" height="13" fill="#d7e3eb" stroke="#64808e" stroke-width="1.1" pointer-events="all" style="fill: rgb(215, 227, 235); stroke: rgb(100, 128, 142);" /></g></g></g><g data-cell-id="same-encoder"><text x="430.0" y="159.78" font-family="Arial, sans-serif" font-size="17.0" font-weight="700" text-anchor="middle" fill="#182633">Same encoder architecture; trained separately</text></g><g data-cell-id="left-encoder"><g transform="translate(0.5,0.5)"><rect x="10" y="176" width="400" height="96" rx="4.5" ry="4.5" fill="#ffffff" stroke="#4c6370" stroke-width="1.35" pointer-events="all" style="fill: rgb(255, 255, 255); stroke: rgb(76, 99, 112);" /></g></g><g data-cell-id="left-encoder-label-0"><text x="210.0" y="200.44" font-family="Arial, sans-serif" font-size="16.0" font-weight="700" text-anchor="middle" fill="#182633">Single-layer LSTM and feature concatenation</text></g><g data-cell-id="left-encoder-label-1"><text x="210.0" y="230.44" font-family="Arial, sans-serif" font-size="16.0" font-weight="400" text-anchor="middle" fill="#41515E">Final hidden state + four calendar features</text></g><g data-cell-id="left-encoder-label-2"><text x="210.0" y="257.12" font-family="Arial, sans-serif" font-size="18.0" font-weight="400" text-anchor="middle" fill="#41515E">Seven-day hourly mean</text></g><g data-cell-id="left-head"><g><rect x="10" y="325" width="400" height="150" rx="4.5" ry="4.5" fill="#eef5fa" stroke="#225e86" stroke-width="1.65" pointer-events="all" style="fill: rgb(238, 245, 250); stroke: rgb(34, 94, 134);" /></g></g><g data-cell-id="left-out"><g transform="translate(0.5,0.5)"><rect x="10" y="521" width="400" height="55" rx="4.5" ry="4.5" fill="#f8fafb" stroke="#4c6370" stroke-width="1.35" pointer-events="all" style="fill: rgb(248, 250, 251); stroke: rgb(76, 99, 112);" /></g></g><g data-cell-id="left-out-label-0"><text x="210.0" y="554.44" font-family="Arial, sans-serif" font-size="16.0" font-weight="700" text-anchor="middle" fill="#182633">24 hourly energy values and daily total</text></g><g data-cell-id="right-encoder"><g transform="translate(0.5,0.5)"><rect x="450" y="176" width="400" height="96" rx="4.5" ry="4.5" fill="#ffffff" stroke="#4c6370" stroke-width="1.35" pointer-events="all" style="fill: rgb(255, 255, 255); stroke: rgb(76, 99, 112);" /></g></g><g data-cell-id="right-encoder-label-0"><text x="650.0" y="200.44" font-family="Arial, sans-serif" font-size="16.0" font-weight="700" text-anchor="middle" fill="#182633">Single-layer LSTM and feature concatenation</text></g><g data-cell-id="right-encoder-label-1"><text x="650.0" y="230.44" font-family="Arial, sans-serif" font-size="16.0" font-weight="400" text-anchor="middle" fill="#41515E">Final hidden state + four calendar features</text></g><g data-cell-id="right-encoder-label-2"><text x="650.0" y="257.12" font-family="Arial, sans-serif" font-size="18.0" font-weight="400" text-anchor="middle" fill="#41515E">Seven-day hourly mean</text></g><g data-cell-id="right-head"><g><rect x="450" y="325" width="400" height="150" rx="4.5" ry="4.5" fill="#eef5fa" stroke="#225e86" stroke-width="1.65" pointer-events="all" style="fill: rgb(238, 245, 250); stroke: rgb(34, 94, 134);" /></g></g><g data-cell-id="right-out"><g transform="translate(0.5,0.5)"><rect x="450" y="521" width="400" height="55" rx="4.5" ry="4.5" fill="#f8fafb" stroke="#4c6370" stroke-width="1.35" pointer-events="all" style="fill: rgb(248, 250, 251); stroke: rgb(76, 99, 112);" /></g></g><g data-cell-id="right-out-label-0"><text x="650.0" y="554.44" font-family="Arial, sans-serif" font-size="16.0" font-weight="700" text-anchor="middle" fill="#182633">24 hourly energy values and daily total</text></g><g data-cell-id="left-head-label-0"><text x="210.0" y="354.48" font-family="Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="middle" fill="#164D71">Direct LSTM</text></g><g data-cell-id="left-head-label-1"><text x="210.0" y="387.44" font-family="Arial, sans-serif" font-size="16.0" font-weight="400" text-anchor="middle" fill="#41515E">Predict 24 nonnegative hourly values</text></g><g data-cell-id="left-head-label-2"><text x="210.0" y="415.12" font-family="Arial, sans-serif" font-size="18.0" font-weight="400" text-anchor="middle" fill="#41515E">Sum hourly values for daily total</text></g><g data-cell-id="left-head-label-3"><svg width="90.0" height="52.0" viewBox="0 0 90 52" version="1.1" x="165.0" y="419.0">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="left-head-label-3-figure_1">
+  <g id="left-head-label-3-text_1">
+
+   <g style="fill: #164d71" transform="translate(0 33) scale(0.19 -0.19)">
+    <defs>
+     <path id="left-head-label-3-STIXSizeTwoSym-Regular-302" d="M -1094 3610  L -1728 3610  L -4224 4538  L -6726 3610  L -7360 3610  L -4378 4973  L -4070 4973  L -1094 3610  z " transform="scale(0.015625)" />
+     <path id="left-head-label-3-DejaVuSans-Oblique-54" d="M 378 4666  L 4325 4666  L 4225 4134  L 2559 4134  L 1759 0  L 1125 0  L 1925 4134  L 275 4134  L 378 4666  z " transform="scale(0.015625)" />
+     <path id="left-head-label-3-DejaVuSans-3d" d="M 678 2906  L 4684 2906  L 4684 2381  L 678 2381  L 678 2906  z M 678 1631  L 4684 1631  L 4684 1100  L 678 1100  L 678 1631  z " transform="scale(0.015625)" />
+     <path id="left-head-label-3-DejaVuSans-32" d="M 1228 531  L 3431 531  L 3431 0  L 469 0  L 469 531  Q 828 903 1448 1529  Q 2069 2156 2228 2338  Q 2531 2678 2651 2914  Q 2772 3150 2772 3378  Q 2772 3750 2511 3984  Q 2250 4219 1831 4219  Q 1534 4219 1204 4116  Q 875 4013 500 3803  L 500 4441  Q 881 4594 1212 4672  Q 1544 4750 1819 4750  Q 2544 4750 2975 4387  Q 3406 4025 3406 3419  Q 3406 3131 3298 2873  Q 3191 2616 2906 2266  Q 2828 2175 2409 1742  Q 1991 1309 1228 531  z " transform="scale(0.015625)" />
+     <path id="left-head-label-3-DejaVuSans-34" d="M 2419 4116  L 825 1625  L 2419 1625  L 2419 4116  z M 2253 4666  L 3047 4666  L 3047 1625  L 3713 1625  L 3713 1100  L 3047 1100  L 3047 0  L 2419 0  L 2419 1100  L 313 1100  L 313 1709  L 2253 4666  z " transform="scale(0.015625)" />
+     <path id="left-head-label-3-DejaVuSansDisplay-2211" d="M 244 6509  L 5803 6509  L 5803 5656  L 1566 5656  L 4534 2488  L 1469 -888  L 5919 -888  L 5919 -1738  L 109 -1738  L 109 -1078  L 3316 2463  L 244 5728  L 244 6509  z " transform="scale(0.015625)" />
+     <path id="left-head-label-3-DejaVuSans-Oblique-68" d="M 3566 2113  L 3156 0  L 2578 0  L 2988 2091  Q 3016 2238 3031 2350  Q 3047 2463 3047 2528  Q 3047 2791 2881 2937  Q 2716 3084 2419 3084  Q 1956 3084 1617 2771  Q 1278 2459 1178 1941  L 800 0  L 225 0  L 1172 4863  L 1747 4863  L 1375 2950  Q 1594 3244 1934 3414  Q 2275 3584 2650 3584  Q 3113 3584 3367 3334  Q 3622 3084 3622 2631  Q 3622 2519 3608 2391  Q 3594 2263 3566 2113  z " transform="scale(0.015625)" />
+     <path id="left-head-label-3-DejaVuSans-31" d="M 794 531  L 1825 531  L 1825 4091  L 703 3866  L 703 4441  L 1819 4666  L 2450 4666  L 2450 531  L 3481 531  L 3481 0  L 794 0  L 794 531  z " transform="scale(0.015625)" />
+     <path id="left-head-label-3-DejaVuSans-Oblique-79" d="M 1588 -325  Q 1188 -997 936 -1164  Q 684 -1331 294 -1331  L -159 -1331  L -63 -850  L 269 -850  Q 509 -850 678 -719  Q 847 -588 1056 -206  L 1234 128  L 459 3500  L 1069 3500  L 1650 819  L 3256 3500  L 3859 3500  L 1588 -325  z " transform="scale(0.015625)" />
+    </defs>
+    <use xlink:href="#left-head-label-3-STIXSizeTwoSym-Regular-302" transform="translate(82.132812 49.34375) scale(0.646345)" />
+    <use xlink:href="#left-head-label-3-DejaVuSans-Oblique-54" transform="translate(0 0.59375)" />
+    <use xlink:href="#left-head-label-3-DejaVuSans-3d" transform="translate(82.763672 0.59375)" />
+    <use xlink:href="#left-head-label-3-DejaVuSans-32" transform="translate(229.035156 121.046875) scale(0.7)" />
+    <use xlink:href="#left-head-label-3-DejaVuSans-34" transform="translate(273.571289 121.046875) scale(0.7)" />
+    <use xlink:href="#left-head-label-3-DejaVuSansDisplay-2211" transform="translate(228.035156 0.59375)" />
+    <use xlink:href="#left-head-label-3-DejaVuSans-Oblique-68" transform="translate(186.035156 -98.501562) scale(0.7)" />
+    <use xlink:href="#left-head-label-3-DejaVuSans-3d" transform="translate(244.038086 -98.501562) scale(0.7)" />
+    <use xlink:href="#left-head-label-3-DejaVuSans-31" transform="translate(316.328125 -98.501562) scale(0.7)" />
+    <use xlink:href="#left-head-label-3-STIXSizeTwoSym-Regular-302" transform="translate(442.30957 31.6875) scale(0.641238)" />
+    <use xlink:href="#left-head-label-3-DejaVuSans-Oblique-79" transform="translate(360.864258 0.59375)" />
+    <use xlink:href="#left-head-label-3-DejaVuSans-Oblique-68" transform="translate(424.602539 -15.8125) scale(0.7)" />
+   </g>
+  </g>
+ </g>
+</svg></g><g data-cell-id="right-head-label-0"><text x="650.0" y="354.48" font-family="Arial, sans-serif" font-size="22.0" font-weight="700" text-anchor="middle" fill="#164D71">Factorized LSTM (H36)</text></g><g data-cell-id="right-head-label-1"><text x="650.0" y="387.44" font-family="Arial, sans-serif" font-size="16.0" font-weight="400" text-anchor="middle" fill="#41515E">Predict nonnegative total and 24 shares</text></g><g data-cell-id="right-head-label-2"><text x="650.0" y="415.12" font-family="Arial, sans-serif" font-size="18.0" font-weight="400" text-anchor="middle" fill="#41515E">Softmax makes shares sum to 1</text></g><g data-cell-id="right-head-label-3"><svg width="81.0" height="23.0" viewBox="0 0 81 23" version="1.1" x="609.5" y="433.5">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="right-head-label-3-figure_1">
+  <g id="right-head-label-3-text_1">
+
+   <g style="fill: #164d71" transform="translate(0 19) scale(0.19 -0.19)">
+    <defs>
+     <path id="right-head-label-3-STIXSizeTwoSym-Regular-302" d="M -1094 3610  L -1728 3610  L -4224 4538  L -6726 3610  L -7360 3610  L -4378 4973  L -4070 4973  L -1094 3610  z " transform="scale(0.015625)" />
+     <path id="right-head-label-3-DejaVuSans-Oblique-79" d="M 1588 -325  Q 1188 -997 936 -1164  Q 684 -1331 294 -1331  L -159 -1331  L -63 -850  L 269 -850  Q 509 -850 678 -719  Q 847 -588 1056 -206  L 1234 128  L 459 3500  L 1069 3500  L 1650 819  L 3256 3500  L 3859 3500  L 1588 -325  z " transform="scale(0.015625)" />
+     <path id="right-head-label-3-DejaVuSans-Oblique-68" d="M 3566 2113  L 3156 0  L 2578 0  L 2988 2091  Q 3016 2238 3031 2350  Q 3047 2463 3047 2528  Q 3047 2791 2881 2937  Q 2716 3084 2419 3084  Q 1956 3084 1617 2771  Q 1278 2459 1178 1941  L 800 0  L 225 0  L 1172 4863  L 1747 4863  L 1375 2950  Q 1594 3244 1934 3414  Q 2275 3584 2650 3584  Q 3113 3584 3367 3334  Q 3622 3084 3622 2631  Q 3622 2519 3608 2391  Q 3594 2263 3566 2113  z " transform="scale(0.015625)" />
+     <path id="right-head-label-3-DejaVuSans-3d" d="M 678 2906  L 4684 2906  L 4684 2381  L 678 2381  L 678 2906  z M 678 1631  L 4684 1631  L 4684 1100  L 678 1100  L 678 1631  z " transform="scale(0.015625)" />
+     <path id="right-head-label-3-DejaVuSans-Oblique-54" d="M 378 4666  L 4325 4666  L 4225 4134  L 2559 4134  L 1759 0  L 1125 0  L 1925 4134  L 275 4134  L 378 4666  z " transform="scale(0.015625)" />
+     <path id="right-head-label-3-DejaVuSans-Oblique-70" d="M 3175 2156  Q 3175 2616 2975 2859  Q 2775 3103 2400 3103  Q 2144 3103 1911 2972  Q 1678 2841 1497 2591  Q 1319 2344 1212 1994  Q 1106 1644 1106 1300  Q 1106 863 1306 627  Q 1506 391 1875 391  Q 2147 391 2380 519  Q 2613 647 2778 891  Q 2956 1147 3065 1494  Q 3175 1841 3175 2156  z M 1394 2969  Q 1625 3272 1939 3428  Q 2253 3584 2638 3584  Q 3175 3584 3472 3232  Q 3769 2881 3769 2247  Q 3769 1728 3584 1258  Q 3400 788 3053 416  Q 2822 169 2531 39  Q 2241 -91 1919 -91  Q 1547 -91 1294 64  Q 1041 219 916 525  L 556 -1331  L -19 -1331  L 922 3500  L 1497 3500  L 1394 2969  z " transform="scale(0.015625)" />
+    </defs>
+    <use xlink:href="#right-head-label-3-STIXSizeTwoSym-Regular-302" transform="translate(81.445312 31.84375) scale(0.641238)" />
+    <use xlink:href="#right-head-label-3-DejaVuSans-Oblique-79" transform="translate(0 0.75)" />
+    <use xlink:href="#right-head-label-3-DejaVuSans-Oblique-68" transform="translate(63.738281 -15.65625) scale(0.7)" />
+    <use xlink:href="#right-head-label-3-DejaVuSans-3d" transform="translate(130.320312 0.75)" />
+    <use xlink:href="#right-head-label-3-STIXSizeTwoSym-Regular-302" transform="translate(315.724609 49.5) scale(0.646345)" />
+    <use xlink:href="#right-head-label-3-DejaVuSans-Oblique-54" transform="translate(233.591797 0.75)" />
+    <use xlink:href="#right-head-label-3-DejaVuSans-Oblique-70" transform="translate(313.108723 0.75)" />
+    <use xlink:href="#right-head-label-3-DejaVuSans-Oblique-68" transform="translate(376.585286 -15.65625) scale(0.7)" />
+   </g>
+  </g>
+ </g>
+</svg></g><g data-cell-id="training-note"><text x="430.0" y="618.44" font-family="Arial, sans-serif" font-size="16.0" font-weight="400" text-anchor="middle" fill="#41515E">Both arms use hourly absolute error; H36 has no separate total loss.</text></g><g data-cell-id="edge-input-left"><g><path d="M 210 126 L 210 165.72" fill="none" stroke="#4c6370" stroke-width="1.55" stroke-miterlimit="10" pointer-events="stroke" style="stroke: rgb(76, 99, 112);" /><path d="M 210 174.27 L 205.73 165.72 L 214.28 165.72 Z" fill="#4c6370" stroke="#4c6370" stroke-width="1.55" stroke-miterlimit="10" pointer-events="all" style="fill: rgb(76, 99, 112); stroke: rgb(76, 99, 112);" /></g></g><g data-cell-id="edge-left-encoder-head"><g><path d="M 210 272 L 210 314.72" fill="none" stroke="#4c6370" stroke-width="1.55" stroke-miterlimit="10" pointer-events="stroke" style="stroke: rgb(76, 99, 112);" /><path d="M 210 323.27 L 205.72 314.72 L 214.28 314.72 Z" fill="#4c6370" stroke="#4c6370" stroke-width="1.55" stroke-miterlimit="10" pointer-events="all" style="fill: rgb(76, 99, 112); stroke: rgb(76, 99, 112);" /></g></g><g data-cell-id="edge-left-head-out"><g><path d="M 210 475 L 210 510.72" fill="none" stroke="#4c6370" stroke-width="1.55" stroke-miterlimit="10" pointer-events="stroke" style="stroke: rgb(76, 99, 112);" /><path d="M 210 519.27 L 205.72 510.72 L 214.28 510.72 Z" fill="#4c6370" stroke="#4c6370" stroke-width="1.55" stroke-miterlimit="10" pointer-events="all" style="fill: rgb(76, 99, 112); stroke: rgb(76, 99, 112);" /></g></g><g data-cell-id="edge-input-right"><g><path d="M 650 126 L 650 165.72" fill="none" stroke="#4c6370" stroke-width="1.55" stroke-miterlimit="10" pointer-events="stroke" style="stroke: rgb(76, 99, 112);" /><path d="M 650 174.27 L 645.72 165.72 L 654.27 165.72 Z" fill="#4c6370" stroke="#4c6370" stroke-width="1.55" stroke-miterlimit="10" pointer-events="all" style="fill: rgb(76, 99, 112); stroke: rgb(76, 99, 112);" /></g></g><g data-cell-id="edge-right-encoder-head"><g><path d="M 650 272 L 650 314.72" fill="none" stroke="#4c6370" stroke-width="1.55" stroke-miterlimit="10" pointer-events="stroke" style="stroke: rgb(76, 99, 112);" /><path d="M 650 323.27 L 645.73 314.72 L 654.27 314.72 Z" fill="#4c6370" stroke="#4c6370" stroke-width="1.55" stroke-miterlimit="10" pointer-events="all" style="fill: rgb(76, 99, 112); stroke: rgb(76, 99, 112);" /></g></g><g data-cell-id="edge-right-head-out"><g><path d="M 650 475 L 650 510.72" fill="none" stroke="#4c6370" stroke-width="1.55" stroke-miterlimit="10" pointer-events="stroke" style="stroke: rgb(76, 99, 112);" /><path d="M 650 519.27 L 645.73 510.72 L 654.27 510.72 Z" fill="#4c6370" stroke="#4c6370" stroke-width="1.55" stroke-miterlimit="10" pointer-events="all" style="fill: rgb(76, 99, 112); stroke: rgb(76, 99, 112);" /></g></g></g></g></g></svg>

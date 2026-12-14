@@ -47,7 +47,7 @@ const payload = {
     ci95_h31: acceptance.paired_ci95_vs_h31,
   },
 };
-const template = fs.readFileSync(path.join(__dirname, "demo.template.html"), "utf8");
+const template = fs.readFileSync(path.join(__dirname, "demo.template.html"), "utf8").replaceAll("\r\n", "\n");
 const token = "__FROZEN_PAYLOAD__";
 assert.equal(template.split(token).length, 2);
 const sanitized = JSON.stringify(payload).replaceAll("<", "\\u003c");

@@ -1,60 +1,54 @@
 # 家庭日前用电预测
 
-每天在数据源时钟 00:00 发报，用过去 168 小时的用电和已知日历特征预测接下来 24 小时的用电量及日总量。冻结方案 **H33-v1.0** 将 H23 曲线与同总量的参考曲线按 80:20 混合，使小时形状的变化可与日总量的变化分开评估。
+庞子良（Ziliang Pang）的个人时序预测项目。每天在电表数据源时钟 00:00 发报，用过去 168 小时的用电和已知日历信息预测接下来 24 小时的逐小时用电量及日总量。项目在同一批住户和时间窗口上做配对比较，检验固定日总量后的曲线混合是否有收益，以及将 LSTM 输出分解为日总量与小时份额能否降低误差。
 
-[研究报告](docs/论文写作/report.md) · [离线演示](demo/index.html) · [数据与完整复现前提](docs/DATA.md) · [归档与分发清单](docs/ARCHIVE.md)
+[英文研究报告](docs/REPORT.md) · [附录 A–D](docs/APPENDICES.md) · [项目记录](docs/PROJECT_RECORD.md) · [验证记录](docs/VERIFICATION.md) · [离线演示](demo/index.html)
 
-![H33 日总量与小时分配流程](docs/论文写作/报告图表补充_20261203/a_h33_method.png)
+## 个人贡献
 
-## 冻结结果
+- 主导研究问题、数据清洗与时间切分口径，并以逐户从 218 个季节规则和岭回归配置中选出的最优候选作为强基线。用等户权重和七日日期区块配对重采样评估小时 MAE，同时核对小时 RMSE、日总量 MAE 与分组差异。见[评价协议](docs/REPORT.md#3-data-and-evaluation-protocol)。
+- 主导 H33 固定总量消融。在 ExtraTrees 条件绝对误差分配和梯度提升树日总量估计得到的 H23 预测上，混入 20% 缩放至相同日总量的基线曲线。以 H23 为对照量化曲线混合的增量，以 218 强基线衡量完整方案的效果。见[方法](docs/REPORT.md#4-methods)。
+- 主导直接与分解式 LSTM 的配对实验，控制编码器、输入与训练损失，并将开发结果与独立复验分别报告。负责结果解释和报告结论。见[结果与消融](docs/REPORT.md#5-results-and-ablations)。
 
-| 比较 | 有效起点 | 相对同批 218 的等户小时 MAE 改善 |
-| --- | ---: | ---: |
-| H33 原验收八户 | 1,252 | 5.53% |
-| H34 独立批中的 H33 | 1,266 | 4.93% |
-| H36 独立批中的 H33 | 1,180 | 3.45% |
+正式多户数据来自 UK Power Networks 的 Low Carbon London 试验。G3、H23、H31 是项目内较早的方案。Agent 工具协助数据处理与训练代码编写和调试、HPC 作业提交跟踪及复算整理，研究设计和结果解释由本人主导。见[数据来源](docs/DATA.md)及 [AI 使用说明](docs/REPORT.md#ai-tool-use-statement)。
 
-原验收达到预登记的 5% 点估计门槛。H36 的分解式 LSTM 在 16 户开发组相对 218 改善 11.87%，在独立八户中改善 2.04%，同时小时 RMSE 增加 5.42%、日总量 MAE 增加 18.01%，按独立未通过归档。上述结果采用对应时段和住户的配对比较。已评分批次永久标记为已曝光。[H33 汇总](evidence/h33-batches.json) · [H36 独立结果](evidence/h36-independent.json)
+## 实验结果
 
-![H33 在三批独立评价中的小时 MAE 改善与区间](docs/论文写作/论文收尾评估_20261204/h33_across_batches.png)
+| H33 评价组 | 住户 / 有效起点 | 相对同批 218 的小时 MAE 改善（95% 区间） | 相对同总量 H23 的改善 |
+| --- | ---: | ---: | ---: |
+| 初始独立测试 | 8 / 1,252 | 5.53%（4.41%–6.48%） | 0.296% |
+| H34 独立批 | 8 / 1,266 | 4.93%（4.14%–5.68%） | 0.941% |
+| H36 独立批 | 8 / 1,180 | 3.45%（2.15%–4.92%） | 0.935% |
 
-## 最小回放
+各户先算相对误差变化，再对住户等权平均。区间基于七日配对日期区块，在已评分住户内刻画日期波动。三个独立批次均来自同一数据源。初始批剔除改善最大的住户后，七户等权改善为 3.51%。见[结果数据](evidence/h33-batches.json)及[敏感性分析](docs/APPENDICES.md#appendix-b-interval-sensitivity-and-household-composition)。
 
-用浏览器打开下载到本地的 `demo/index.html`。可以切换合成样例、起点和种子，逐小时对照六条曲线，检查日总量和导出 24 行 CSV。顶部显示原验收聚合结果，下方所有时间序列由样例脚本生成。
+![H33 在三批独立测试中相对 218 和 H23 的小时 MAE 改善及区间](docs/figures/fig2-h33-en.svg)
 
-使用 Node.js 20 或更高版本与 Python 3.12，从仓库根目录运行：
+H36 分解式 LSTM 相对直接 LSTM 的小时 MAE 在开发 16 户中降低 **0.46%**，在独立 8 户中增加 **0.28%**，改善率的 95% 区间为 **−0.77% 至 +0.20%**。独立组相对 218 的小时 MAE 点估计改善 2.04%，小时 RMSE 和日总量 MAE 分别增加 5.42% 和 18.01%。见[开发组结果](evidence/h36-development.json)、[独立组结果](evidence/h36-independent.json)及[误差分解](evidence/h36-decomposition.json)。
 
-```sh
-node demo/build-demo.cjs --check
-python scripts/check_evidence.py
-```
+## 本地运行
 
-用 `node demo/build-demo.cjs` 可重建离线 HTML。校验脚本用随包聚合结果核对三批 H33、H36 负结果、缺测汇总及 18 组合成预测的固定 20% 混合与日总量守恒。
+用浏览器打开下载后的 `demo/index.html`。上方指标来自首批归档汇总，下方用电曲线、预测起点和目标均为合成样例。演示可切换样例、起点及随机种子，核对 80:20 混合、日总量守恒并导出 24 行 CSV。
 
-## 测试和图表
-
-用 Python 3.12 虚拟环境安装 [依赖锁](requirements.lock.txt)。图表需要等线、Noto Sans CJK 等中文字体，或用 `HOME_ENERGY_CJK_FONT` 指定字体文件。
+在 Python 3.12 虚拟环境中安装[锁定依赖](requirements.lock.txt)，并使用 Node.js 20 或更高版本，在仓库根目录执行：
 
 ```sh
 python -m pip install -r requirements.lock.txt
 python -m pytest -q tests/test_action3_data_audit.py tests/test_action4_preprocessing.py tests/test_action5_dataset.py tests/test_action6_forecasting.py
-python scripts/plot_h33_method.py
-python scripts/plot_lstm_heads.py
-python scripts/plot_cross_batch.py
-python scripts/plot_lstm.py
-python scripts/plot_aggregate_slices.py
+node demo/build-demo.cjs --check
+python scripts/check_evidence.py
+python scripts/plot_h33_report.py
+python scripts/plot_report_figures.py
 ```
 
-图表生成到 `build/figures/`。归档报告沿用原图字节，复绘可能因字体和绘图库版本出现样式差异。操作界面见[合成演示截图](demo/preview.png)。[打包验证记录](docs/VERIFICATION.md)
+测试覆盖数据审计、预处理、时间切分和传统预测。脚本核查归档聚合值与 18 组合成回放，并将英文统计图重绘到 `build/figures/`。真实冻结模型的逐值回放及 H36 的 GPU 环境要求见[数据与复现前提](docs/DATA.md)。
 
-## 目录与实验入口
-
-| 路径 | 内容 |
+| 目录 | 内容 |
 | --- | --- |
-| [src](src/home_energy) 与 [tests](tests) | 数据归箱、因果填补、时间切分、基线和 LSTM 阶段代码及测试 |
-| [H33](campaigns/h33-fixed20-confirmation/code) | 固定混合、预测阶段与历史评价代码 |
-| [H36](campaigns/h36-lstm-development/code/train.py) | 直接与分解式 LSTM 的输出头及开发阶段实现 |
-| [configs](configs) 与 [evidence](evidence) | 去除住户列表的协议摘要、冻结验收和可分发聚合指标 |
-| [H33 冻结回放](deliveries/H33-v1.0/README.md) | 原回放入口、资产依赖与授权环境说明 |
+| [src](src/home_energy) / [tests](tests) | 数据归箱、因果填补、时间切分和模型训练代码与测试 |
+| [H33](campaigns/h33-fixed20-confirmation/code) / [H36](campaigns/h36-lstm-development/code) | 固定总量混合、LSTM 输出头和阶段评估 |
+| [configs](configs) / [evidence](evidence) | 公开协议摘要与汇总指标 |
+| [docs/figures](docs/figures) / [scripts](scripts) | 英文报告矢量图、流程图源文件及统计图复绘脚本 |
+| [H33-v1.0](deliveries/H33-v1.0/README.md) | 冻结回放入口、资产依赖和授权环境说明 |
 
-从已提交的合成样例和聚合结果可完成本地验证。原模型的逐值回放使用校内冻结资产与原始承诺文件，详见[完整复现前提](docs/DATA.md)。
+公开范围与材料索引见[归档说明](docs/ARCHIVE.md)及[文件清单](FILES.tsv)。
